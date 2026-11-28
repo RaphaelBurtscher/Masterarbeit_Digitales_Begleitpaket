@@ -1,0 +1,169 @@
+domain: langtal
+start_date: '2014-10-01'
+end_date: '2025-09-30'
+resolution: 10
+timestep: h
+crs: epsg:31258
+timezone: 1
+results_dir: HLT/ausgaben/vollstaendig/ergebnisse
+input_data:
+  grids:
+    dir: HLT/eingangsdaten/grids
+  meteo:
+    dir: HLT/eingangsdaten/meteo
+    format: csv
+    bounds: global
+    aggregate_when_downsampling: false
+output_data:
+  grids:
+    format: geotiff
+    variables:
+    - var: meteo.temp
+      name: temp_daily_mean
+      freq: D
+      agg: mean
+    - var: snow.depth
+      name: snowdepth_daily_mean
+      freq: D
+      agg: mean
+  timeseries:
+    format: csv
+    add_default_points: true
+    add_default_variables: true
+meteo:
+  interpolation:
+    temperature:
+      trend_method: fixed
+      extrapolate: true
+      lapse_rate:
+      - -0.0044664375
+      - -0.004914
+      - -0.00609
+      - -0.00672
+      - -0.0066675
+      - -0.00672
+      - -0.0063525
+      - -0.0061425
+      - -0.005565
+      - -0.0048491625
+      - -0.00448875
+      - -0.004176375
+    precipitation:
+      trend_method: fractional
+      extrapolate: true
+      lapse_rate:
+      - 0.00048
+      - 0.00046
+      - 0.00041
+      - 0.00033
+      - 0.00028
+      - 0.00025
+      - 0.00024
+      - 0.00025
+      - 0.00028
+      - 0.00033
+      - 0.00041
+      - 0.00046
+    humidity:
+      trend_method: fixed
+      extrapolate: true
+      lapse_rate:
+      - -0.0044
+      - -0.0046
+      - -0.0049
+      - -0.0048
+      - -0.0046
+      - -0.0047
+      - -0.0043
+      - -0.0042
+      - -0.0045
+      - -0.0044
+      - -0.0047
+      - -0.0046
+    cloudiness:
+      day_method: clear_sky_fraction
+      night_method: humidity
+      allow_fallback: true
+    wind_speed:
+      trend_method: regression
+      extrapolate: false
+  precipitation_phase:
+    method: wet_bulb_temp
+    threshold_temp: 273.65
+    temp_range: 1.0
+  precipitation_correction:
+  - method: wmo
+    gauge: hellmann
+  - method: srf
+  radiation:
+    snow_emissivity: 0.99
+    cloud_emissivity: 0.976
+    rock_emission_factor: 0.01
+    ozone_layer_thickness: 0.0035
+    atmospheric_visibility: 25000.0
+    single_scattering_albedo: 0.9
+    clear_sky_albedo: 0.0685
+    num_shadow_sweeps: 1
+  measurement_height:
+    temperature: 2
+    wind: 10
+  stability_correction: false
+  stability_adjustment_parameter: 5.0
+snow:
+  model: cryolayers
+  thermal_conductivity: 0.24
+  roughness_length: 0.01
+  measurement_height_adjustment: false
+  snow_cover_fraction_depth_scale: 1.0e-06
+  cryolayers:
+    transition:
+      old_snow: 200.0
+      firn: 10
+      ice: 900.0
+    use_single_snow_albedo: true
+    cold_holding_capacity: 0.05
+    refreezing_factor: 1.0
+    surface_heat_flux: -2.0
+  albedo:
+    method: snow_age
+    min: 0.55
+    max: 0.85
+    cold_snow_decay_timescale: 480
+    melting_snow_decay_timescale: 200
+    decay_timescale_determination_temperature: surface
+    refresh_snowfall: 0.5
+    refresh_method: binary
+    firn: 0.4
+    ice: 0.2
+  compaction:
+    method: anderson
+    timescale: 200
+    max_cold_density: 300
+    max_melting_density: 500
+  liquid_water_content:
+    method: pore_volume_fraction
+    max: 0.03
+  melt:
+    method: energy_balance
+    threshold_temp: 273.15
+    degree_day_factor: 1.2
+    albedo_factor: 0.1
+soil:
+  thickness:
+  - 0.1
+  - 0.2
+  - 0.4
+  - 0.8
+  sand_fraction: 0.6
+  clay_fraction: 0.3
+  init_moisture_content: 0.5
+  init_temp: 285
+  saturated_soil_surface_conductance: 0.01
+  roughness_length: 0.1
+  albedo: 0.15
+canopy:
+  enabled: false
+evapotranspiration:
+  enabled: false
+liveview:
+  enabled: false

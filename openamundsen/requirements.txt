@@ -1,0 +1,2 @@
+openamundsen==1.1.6
+ipykernel
